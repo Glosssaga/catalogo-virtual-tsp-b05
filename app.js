@@ -68,6 +68,7 @@ async function init() {
   populateCategories();
   renderProducts(products);
   setupEventListeners();
+  recuperarSesion();
 }
 
 function populateCategories() {
@@ -302,26 +303,68 @@ function setupEventListeners() {
 
   formLogin.addEventListener('submit', (e) => {
     e.preventDefault();
-    const email = document.getElementById('login-email').value;
-    currentUser = { nombre: email.split('@')[0], email };
-    setLoggedInUI();
-    modalAuth.classList.add('hidden');
+    const email = document.getElementById('login-email').value.toLowerCase();
+    const clave = document.getElementById('login-password').value;
+    const usuario = obtenerUsuarios().find(u => u.email === email);
+
+    if (!usuario || usuario.clave !== clave) {
+      alert("Correo o contraseña incorrectos. Si no tienes cuenta, regístrate primero.");
+      return;
+    }
+    iniciarSesion({ nombre: usuario.nombre, email: usuario.email });
+    formLogin.reset();
   });
 
   formRegister.addEventListener('submit', (e) => {
     e.preventDefault();
     const nombre = document.getElementById('reg-name').value;
-    const email = document.getElementById('reg-email').value;
-    currentUser = { nombre, email };
-    setLoggedInUI();
-    modalAuth.classList.add('hidden');
+    const email = document.getElementById('reg-email').value.toLowerCase();
+    const clave = document.getElementById('reg-password').value;
+    const usuarios = obtenerUsuarios();
+
+    if (clave.length < 6) {
+      alert("La contraseña debe tener al menos 6 caracteres.");
+      return;
+    }
+    if (usuarios.some(u => u.email === email)) {
+      alert("Ese correo ya está registrado. Inicia sesión.");
+      return;
+    }
+    usuarios.push({ nombre, email, clave });
+    guardarUsuarios(usuarios);
+    iniciarSesion({ nombre, email });
+    formRegister.reset();
   });
 
   btnLogout.addEventListener('click', () => {
     currentUser = null;
+    localStorage.removeItem('sesion');
     userProfile.classList.add('hidden');
     btnOpenAuth.classList.remove('hidden');
   });
+}
+
+function obtenerUsuarios() {
+  return JSON.parse(localStorage.getItem('usuarios')) || [];
+}
+
+function guardarUsuarios(usuarios) {
+  localStorage.setItem('usuarios', JSON.stringify(usuarios));
+}
+
+function iniciarSesion(usuario) {
+  currentUser = usuario;
+  localStorage.setItem('sesion', JSON.stringify(usuario));
+  setLoggedInUI();
+  modalAuth.classList.add('hidden');
+}
+
+function recuperarSesion() {
+  const guardada = JSON.parse(localStorage.getItem('sesion'));
+  if (guardada) {
+    currentUser = guardada;
+    setLoggedInUI();
+  }
 }
 
 function setLoggedInUI() {
