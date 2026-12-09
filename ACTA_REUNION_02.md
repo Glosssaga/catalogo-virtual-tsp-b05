@@ -1,4 +1,4 @@
-# Acta de Reunión N.° 02: Ajuste del Plan de Trabajo (Versión 2.0)
+# Acta de Relanzamiento N.° 02: Ajuste del Plan de Trabajo (Versión 2.0)
 ## Subgrupo B05 · Proyecto: Catálogo Virtual con Metodología TSP
 ### Tutora: Diana Angélica Cruz Ortega
 
@@ -66,6 +66,6 @@
 
 ### 7. Convocatoria a la Próxima Reunión
 - **Fecha y hora:** Miércoles 18 de noviembre de 2026 a las 19:00
-- **Duración máxima:** 75 minutos
+- **Duración máxima:** 60 minutos
 - **Modalidad:** Virtual sincrónica vía Microsoft Teams
 - **Propósito:** Evaluación del avance de los módulos desarrollados, revisión técnica del carrito de compras y consolidación de la Entrega 2 (Escenario 5).

@@ -1,4 +1,4 @@
-# Acta de Reunión N.° 03: Revisión de Avances y Consolidación de la Entrega 2
+# Acta de Relanzamiento N.° 03: Revisión de Avances, Plan Versión 2.1 y Consolidación de la Entrega 2
 ## Subgrupo B05 · Proyecto: Catálogo Virtual con Metodología TSP
 ### Tutora: Diana Angélica Cruz Ortega
 
@@ -7,7 +7,7 @@
 ### 1. Datos Generales de la Sesión
 - **Fecha:** Miércoles 18 de noviembre de 2026
 - **Hora de inicio:** 19:00
-- **Hora de finalización:** 20:15 (75 minutos)
+- **Hora de finalización:** 20:00 (60 minutos)
 - **Modalidad y enlace:** Virtual sincrónica mediante Microsoft Teams / Coordinación activa por WhatsApp
 - **Moderó:** GLORIA LUCIA OSSA GARCIA (Líder de Equipo)
 - **Secretario / Registro del Acta:** HAIDER MAURICIO BOTIA GÓMEZ (Gerente de Calidad y Proceso)
